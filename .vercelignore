@@ -1,0 +1,11 @@
+backend/
+.github/
+.git/
+.replit
+replit.nix
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+attached_assets/
