@@ -255,7 +255,7 @@ export async function generateCode(
 
 Generate production-ready code in ${language} based on the specification.
 Use these frameworks if specified: ${context.frameworks?.join(', ') || 'choose appropriate ones'}
-Available API keys: ${context.apiKeys?.join(', ') || 'none'}
+Available API keys: ${Array.isArray(context.apiKeys) ? context.apiKeys.join(', ') : (context.apiKeys ? Object.keys(context.apiKeys).join(', ') : 'none')}
 
 Make the code:
 - Production-ready with error handling
