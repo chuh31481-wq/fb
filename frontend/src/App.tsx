@@ -39,6 +39,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/api-keys" component={ApiKeys} />
       <Route path="/history" component={TaskHistory} />
       <Route path="/tools" component={ToolLibrary} />
