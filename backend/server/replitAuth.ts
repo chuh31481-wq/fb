@@ -38,14 +38,17 @@ export function getSession() {
     tableName: "sessions",
   });
   
+  const isReplit = !!process.env.REPLIT_DOMAINS;
+  
   return session({
     secret: process.env.SESSION_SECRET!,
     store: sessionStore,
     resave: false,
     saveUninitialized: false,
+    proxy: isReplit,
     cookie: {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: isReplit ? 'auto' : false,
       sameSite: 'lax',
       maxAge: sessionTtl,
     },
